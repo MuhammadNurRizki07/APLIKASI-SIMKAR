@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0" data-aos="fade-up">Pembayaran Gaji</h3>
+  <div>
+    <a class="btn btn-outline-secondary me-2 no-print" href="#" data-action="print"><i class="bi bi-printer"></i> Cetak</a>
+    <a class="btn btn-primary no-print" href="{{ url_for('gaji_new') }}"><i class="bi bi-plus-circle"></i> Tambah Pembayaran</a>
+  </div>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Karyawan</th>
+      <th>Periode</th>
+      <th>Tgl Bayar</th>
+      <th>Gaji</th>
+      <th>Bonus</th>
+      <th>Potongan</th>
+      <th>Total</th>
+      <th>Keterangan</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for g in items %}
+    <tr>
+      <td>{{ g.karyawan.nama }}</td>
+      <td>{{ g.periode_bulan }}/{{ g.periode_tahun }}</td>
+      <td>{{ g.tanggal_bayar }}</td>
+      <td>Rp {{ '{:,.2f}'.format(g.gaji).replace(',', '.') }}</td>
+      <td>Rp {{ '{:,.2f}'.format(g.bonus).replace(',', '.') }}</td>
+      <td>Rp {{ '{:,.2f}'.format(g.potongan).replace(',', '.') }}</td>
+      <td><strong>Rp {{ '{:,.2f}'.format(g.total_dibayar).replace(',', '.') }}</strong></td>
+      <td>{{ g.keterangan or '-' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('gaji_delete', id=g.id_gaji) }}" class="d-inline no-print"
+          onsubmit="return confirm('Yakin hapus data ini?')">
+          <button class="btn btn-sm btn-delete" type="submit"><i class="bi bi-trash2"></i> Hapus</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

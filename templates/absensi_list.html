@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0" data-aos="fade-up">Absensi</h3>
+  <div>
+    <a class="btn btn-outline-secondary me-2 no-print" href="#" data-action="print"><i class="bi bi-printer"></i> Cetak</a>
+    <a class="btn btn-primary no-print" href="{{ url_for('absensi_new') }}"><i class="bi bi-plus-circle"></i> Tambah Absensi</a>
+  </div>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Tanggal</th>
+      <th>Karyawan</th>
+      <th>Status</th>
+      <th>Masuk</th>
+      <th>Keluar</th>
+      <th>Durasi (menit)</th>
+      <th>Lembur (menit)</th>
+      <th>Keterangan</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in items %}
+    <tr>
+      <!-- Format Tanggal: 11 Jan 2026 -->
+      <td>{{ a.tanggal.strftime('%d %b %Y') }}</td>
+
+      <td>{{ a.karyawan.nama }}</td>
+      <td>
+        {% set status_class = {
+          'HADIR': 'badge-status-hadir',
+          'IZIN': 'badge-status-izin',
+          'SAKIT': 'badge-status-sakit',
+          'CUTI': 'badge-status-cuti',
+          'WFH': 'badge-status-wfh'
+        } %}
+        <span class="badge {{ status_class.get(a.status, 'bg-secondary') }}">{{ a.status }}</span>
+      </td>
+
+      <!-- Jam Masuk dengan Icon -->
+      <td>
+        <i class="bi bi-clock text-success me-1"></i>
+        {{ a.jam_masuk.strftime('%H:%M') if a.jam_masuk else '-' }}
+      </td>
+
+      <!-- Jam Keluar dengan Icon -->
+      <td>
+        <i class="bi bi-clock-history text-secondary me-1"></i>
+        {{ a.jam_keluar.strftime('%H:%M') if a.jam_keluar else '-' }}
+      </td>
+
+      <td>{{ a.durasi_menit }} mnt</td>
+      <td>{{ a.lembur_menit }} mnt</td>
+      <td>{{ a.keterangan or '-' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('absensi_delete', id=a.id_absensi) }}" class="d-inline no-print"
+          onsubmit="return confirm('Yakin hapus data ini?')">
+          <button class="btn btn-sm btn-delete" type="submit"><i class="bi bi-trash2"></i> Hapus</button>
+        </form>
+      </td>
+    </tr>
+
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

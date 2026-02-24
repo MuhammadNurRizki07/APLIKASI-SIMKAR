@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0" data-aos="fade-up">Data Karyawan</h3>
+  <div>
+    <a class="btn btn-outline-secondary me-2 no-print" href="#" data-action="print"><i class="bi bi-printer"></i> Cetak</a>
+    <a class="btn btn-primary no-print" href="{{ url_for('karyawan_new') }}"><i class="bi bi-plus-circle"></i> Tambah Karyawan</a>
+  </div>
+</div>
+<div class="table-responsive" data-aos="fade-up" data-aos-delay="80">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Gender</th>
+        <th>Email</th>
+        <th>Departemen</th>
+        <th>Jabatan</th>
+        <th>Usia</th>
+        <th>Masa Kerja</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for k in items %}
+      <tr>
+        <td>{{ k.nama }}</td>
+        <td>{{ 'Laki-laki' if k.gender == 'L' else 'Perempuan' }}</td>
+        <td>{{ k.email }}</td>
+        <td>{{ k.departemen.nama_departemen if k.departemen else '-' }}</td>
+        <td>{{ k.jabatan.nama_jabatan if k.jabatan else '-' }}</td>
+        <td>{{ k.usia_tahun }} th</td>
+        {% set y, m = k.masa_kerja %}
+        <td>{{ y }} th {{ m }} bln</td>
+        <td><span class="badge {{ 'badge-status-hadir' if k.status_aktif else 'badge-status-sakit' }}">{{ '✅ Aktif' if k.status_aktif else '❌ Nonaktif' }}</span></td>
+        <td>
+          <div class="btn-action-group">
+            <a class="btn btn-sm btn-edit no-print" href="{{ url_for('karyawan_edit', id=k.id_karyawan) }}"><i class="bi bi-pencil-square"></i> Edit</a>
+            <form method="post" action="{{ url_for('karyawan_delete', id=k.id_karyawan) }}" class="d-inline no-print"
+              onsubmit="return confirm('Yakin hapus data ini?')">
+              <button class="btn btn-sm btn-delete" type="submit"><i class="bi bi-trash2"></i> Hapus</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

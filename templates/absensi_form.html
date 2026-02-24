@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container" data-aos="fade-up">
+  <h3 class="form-title"><i class="bi bi-clock-fill text-success"></i> Tambah Absensi</h3>
+  <form method="post" class="row g-3">
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-person-fill text-primary"></i> Karyawan</label>
+      <select name="id_karyawan" class="form-select" required>
+        <option value="">Pilih Karyawan</option>
+        {% for k in karyawans %}
+          <option value="{{ k.id_karyawan }}">{{ k.nama }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-calendar-event text-warning"></i> Tanggal</label>
+      <input type="date" name="tanggal" class="form-control" required>
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-clock-history text-success"></i> Jam Masuk</label>
+      <input type="time" name="jam_masuk" class="form-control" required>
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-clock-history text-danger"></i> Jam Keluar</label>
+      <input type="time" name="jam_keluar" class="form-control">
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-tag-fill text-info"></i> Status</label>
+      <select name="status" class="form-select">
+        <option value="HADIR">✅ HADIR</option>
+        <option value="IZIN">📋 IZIN</option>
+        <option value="SAKIT">🏥 SAKIT</option>
+        <option value="CUTI">🏖️ CUTI</option>
+        <option value="WFH">💻 WORK FROM HOME</option>
+      </select>
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-hourglass-split text-warning"></i> Lembur (menit)</label>
+      <input type="number" name="lembur_menit" class="form-control" value="0" placeholder="Durasi lembur dalam menit">
+    </div>
+
+    <div class="col-12">
+      <label class="form-label"><i class="bi bi-chat-dots text-secondary"></i> Keterangan</label>
+      <input type="text" name="keterangan" class="form-control" placeholder="Tambahkan keterangan (opsional)">
+    </div>
+
+    <div class="col-12">
+      <hr class="my-3">
+      <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-save"></i> Simpan</button>
+      <a href="{{ url_for('absensi_list') }}" class="btn btn-secondary btn-lg"><i class="bi bi-arrow-left"></i> Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

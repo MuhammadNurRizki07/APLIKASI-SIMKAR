@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% set hide_print = true %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card shadow border-0">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="card-title text-muted mb-1">Total Karyawan</h6>
+            <p class="display-6 fw-bold mb-0">{{ total_karyawan }}</p>
+          </div>
+          <div class="icon-box">
+            <i class="bi bi-people text-primary" style="font-size: 2.5rem;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Card Departemen -->
+  <div class="col-md-3" data-aos="fade-up" data-aos-delay="80">
+    <div class="card shadow border-0">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="card-title text-muted mb-1">Departemen</h6>
+            <p class="display-6 fw-bold mb-0">{{ total_departemen }}</p>
+          </div>
+          <div class="icon-box">
+            <i class="bi bi-building text-success" style="font-size: 2.5rem;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Jabatan -->
+  <div class="col-md-3" data-aos="fade-up" data-aos-delay="160">
+    <div class="card shadow border-0">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="card-title text-muted mb-1">Jabatan</h6>
+            <p class="display-6 fw-bold mb-0">{{ total_jabatan }}</p>
+          </div>
+          <div class="icon-box">
+            <i class="bi bi-briefcase text-info" style="font-size: 2.5rem;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Gaji Bulan Ini -->
+  <div class="col-md-3" data-aos="fade-up" data-aos-delay="240">
+    <div class="card shadow border-0">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <h6 class="card-title text-muted mb-1">Gaji Bulan Ini</h6>
+            <p class="h4 fw-bold mb-0">Rp {{ '{:,.0f}'.format(total_gaji_bulan_ini).replace(',', '.') }}</p>
+          </div>
+          <div class="icon-box">
+            <i class="bi bi-wallet2 text-warning" style="font-size: 2.5rem;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,344 @@
+/* Custom styles for APLIKASI SIMKAR */
+:root{
+  --primary: #0d6efd;
+  --accent: #6f42c1;
+  --muted: #6c757d;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 50%);
+  color: #222;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(180deg, rgba(13,110,253,0.95) 0%, rgba(111,66,193,0.95) 100%);
+  color: white;
+  padding: 1.5rem 0;
+  overflow-y: auto;
+  box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+.sidebar-brand {
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  margin: 0;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-menu a:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border-left-color: white;
+}
+
+.sidebar-menu a.active {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border-left-color: #ffc107;
+  font-weight: 600;
+}
+
+.sidebar-menu i {
+  font-size: 1.1rem;
+  width: 1.5rem;
+  text-align: center;
+}
+
+.main-wrapper {
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+main {
+  flex: 1;
+}
+.navbar {
+  display: none;
+}
+
+.hero {
+  background: linear-gradient(90deg, rgba(13,110,253,0.95), rgba(111,66,193,0.95));
+  color: white;
+  padding: 2.25rem 0;
+  border-radius: 0;
+  box-shadow: 0 2px 10px rgba(13,110,253,0.1);
+  margin-bottom: 0 !important;
+}
+.hero .title {
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.hero .subtitle{
+  opacity: .9;
+}
+.card:hover{ transform: translateY(-6px); transition: .25s ease; }
+.card{ transition: transform .25s ease, box-shadow .25s ease; border-radius: .75rem; }
+.icon-box { opacity: .9 }
+.navbar-brand { font-weight:700; letter-spacing:.6px }
+/* Button dan form styling */
+.btn {
+  transition: all 0.3s ease;
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.form-control, .form-select {
+  border-radius: 0.5rem;
+  border: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+  transform: scale(1.01);
+}
+
+.form-label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* Form container styling */
+.form-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 2rem;
+}
+
+.form-title {
+  color: #0d6efd;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* Badge animasi */
+.badge {
+  transition: all 0.3s ease;
+  animation: badgePulse 2s infinite;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.badge-status-hadir {
+  background: linear-gradient(135deg, #28a745, #20c997) !important;
+  color: white;
+}
+
+.badge-status-izin {
+  background: linear-gradient(135deg, #ffc107, #fd7e14) !important;
+  color: white;
+}
+
+.badge-status-sakit {
+  background: linear-gradient(135deg, #dc3545, #e74c3c) !important;
+  color: white;
+}
+
+.badge-status-cuti {
+  background: linear-gradient(135deg, #6c757d, #495057) !important;
+  color: white;
+}
+
+.badge-status-wfh {
+  background: linear-gradient(135deg, #17a2b8, #20c997) !important;
+  color: white;
+}
+
+/* Action buttons styling */
+.btn-action-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-edit {
+  transition: all 0.3s ease;
+}
+
+.btn-edit:hover {
+  background: linear-gradient(135deg, #ffc107, #ff9800) !important;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(135deg, #dc3545, #c82333) !important;
+  color: white;
+}
+
+/* Button group styling */
+.btn-action-group .btn {
+  border-radius: 0.4rem;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.75rem;
+}
+
+.btn-action-group .btn + .btn,
+.btn-action-group form + .btn,
+.btn-action-group .btn + form {
+  margin-left: 0.25rem;
+}
+
+/* Form input focus animation */
+input:focus, textarea:focus, select:focus {
+  animation: inputFocus 0.3s ease;
+}
+
+@keyframes inputFocus {
+  from {
+    transform: scale(0.99);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Success animation */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-container {
+  animation: slideInUp 0.5s ease;
+}
+
+/* Table improvements for screen */
+table.table thead th { background: linear-gradient(90deg,#f1f5f9,#fff); }
+
+/* Small animation helpers */
+.fade-in { animation: fadeInUp .6s ease both }
+@keyframes fadeInUp{ from{opacity:0; transform: translateY(10px)} to{opacity:1; transform:none} }
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    box-shadow: none;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  
+  .sidebar-brand {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .sidebar-menu {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .sidebar-menu li {
+    flex: 0 0 50%;
+  }
+  
+  .sidebar-menu a {
+    padding: 0.75rem 1rem;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+  }
+  
+  .sidebar-menu a:hover,
+  .sidebar-menu a.active {
+    border-left: none;
+    border-bottom-color: #ffc107;
+    background: rgba(255,255,255,0.1);
+  }
+  
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .form-container {
+    padding: 1.5rem;
+  }
+
+  .btn-action-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-action-group .btn {
+    width: 100%;
+  }
+
+  .btn-lg {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media print{
+  .sidebar { display: none !important }
+  .main-wrapper { margin-left: 0 !important }
+  .no-print { display: none !important }
+  nav, footer, .btn, .form-control, .no-print { display: none !important }
+  body { background: white }
+  table { font-size: 12pt }
+}

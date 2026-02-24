@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container" data-aos="fade-up">
+  <h3 class="form-title">{{ 'Edit' if item else 'Tambah' }} Karyawan</h3>
+  <form method="post" class="row g-3">
+    <!-- Kolom 1 -->
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-person-fill text-primary"></i> Nama</label>
+      <input type="text" name="nama" class="form-control" value="{{ item.nama if item else '' }}" required>
+    </div>
+    
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-envelope-fill text-success"></i> Email</label>
+      <input type="email" name="email" class="form-control" value="{{ item.email if item else '' }}" required>
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-calendar-event text-info"></i> Tanggal Lahir</label>
+      <input type="date" name="tgl_lahir" class="form-control" value="{{ item.tgl_lahir if item else '' }}" required>
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-calendar-check text-warning"></i> Tanggal Masuk</label>
+      <input type="date" name="tgl_masuk" class="form-control" value="{{ item.tgl_masuk if item else '' }}" required>
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-person-badge text-danger"></i> Gender</label>
+      <select name="gender" class="form-select" required>
+        <option value="">Pilih Gender</option>
+        <option value="L" {{ 'selected' if item and item.gender=='L' else '' }}>Laki-laki</option>
+        <option value="P" {{ 'selected' if item and item.gender=='P' else '' }}>Perempuan</option>
+      </select>
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-telephone-fill text-secondary"></i> No HP</label>
+      <input type="text" name="no_hp" class="form-control" value="{{ item.no_hp if item else '' }}">
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-building text-info"></i> Departemen</label>
+      <select name="id_departemen" class="form-select">
+        <option value="">Pilih Departemen</option>
+        {% for d in departemens %}
+          <option value="{{ d.id_departemen }}" {{ 'selected' if item and item.id_departemen==d.id_departemen else '' }}>
+            {{ d.nama_departemen }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-lg-6">
+      <label class="form-label"><i class="bi bi-briefcase text-primary"></i> Jabatan</label>
+      <select name="id_jabatan" class="form-select">
+        <option value="">Pilih Jabatan</option>
+        {% for j in jabatans %}
+          <option value="{{ j.id_jabatan }}" {{ 'selected' if item and item.id_jabatan==j.id_jabatan else '' }}>
+            {{ j.nama_jabatan }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-12">
+      <label class="form-label"><i class="bi bi-geo-alt-fill text-success"></i> Alamat</label>
+      <textarea name="alamat" class="form-control" rows="2" placeholder="Masukkan alamat...">{{ item.alamat if item else '' }}</textarea>
+    </div>
+
+    <div class="col-12">
+      <div class="form-check p-3 bg-light rounded">
+        <input class="form-check-input" type="checkbox" name="status_aktif" id="statusAktif" {{ 'checked' if not item or item.status_aktif else '' }}>
+        <label class="form-check-label" for="statusAktif">
+          <i class="bi bi-check-circle text-success"></i> Karyawan Aktif
+        </label>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <hr class="my-3">
+      <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-save"></i> Simpan</button>
+      <a href="{{ url_for('karyawan_list') }}" class="btn btn-secondary btn-lg"><i class="bi bi-arrow-left"></i> Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

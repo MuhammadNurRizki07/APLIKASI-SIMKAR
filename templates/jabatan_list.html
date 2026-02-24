@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0" data-aos="fade-up">Data Jabatan</h3>
+  <div>
+    <a class="btn btn-outline-secondary me-2 no-print" href="#" data-action="print"><i class="bi bi-printer"></i> Cetak</a>
+    <a class="btn btn-primary no-print" href="{{ url_for('jabatan_new') }}"><i class="bi bi-plus-circle"></i> Tambah Jabatan</a>
+  </div>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nama Jabatan</th>
+      <th>Gaji Pokok</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for j in items %}
+    <tr>
+      <td>{{ j.nama_jabatan }}</td>
+      <td>Rp {{ '{:,.2f}'.format(j.gaji_pokok).replace(',', '.') }}</td>
+      <td>
+        <div class="btn-action-group">
+          <a class="btn btn-sm btn-edit no-print" href="{{ url_for('jabatan_edit', id=j.id_jabatan) }}"><i
+              class="bi bi-pencil-square"></i> Edit</a>
+          <form method="post" action="{{ url_for('jabatan_delete', id=j.id_jabatan) }}" class="d-inline no-print"
+            onsubmit="return confirm('Yakin hapus data ini?')">
+            <button class="btn btn-sm btn-delete" type="submit"><i class="bi bi-trash2"></i> Hapus</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
